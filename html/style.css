@@ -1,0 +1,50 @@
+        body{
+            margin: 0;
+        }
+        .header{
+            background-color: rgb(24, 98, 97);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .site_name a{
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+        }
+
+        .site_name a:hover{
+            color: rgb(0, 255, 251);
+            text-decoration: none;
+            padding: 5px 15px;
+        }
+        .links a{
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            padding: 5px 15px;
+            border: none;
+        }
+        .links a:hover{
+            background-color: rgb(74, 133, 132) ;
+            border-radius: 15px;
+            padding: 5px 15px;
+        }
+        .links button{
+            background-color: rgb(255, 92, 92);
+            color: rgb(255, 255, 255);
+            border-radius: 15px;
+            padding: 5px 15px;
+            border: none;
+            
+        }
+        .links button:hover{
+            background-color: rgb(255, 95, 95) ;
+            border-radius: 15px;
+            padding: 5px 15px;
+        }
+        .helvetica_neue{
+            font-family: "Rubik", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+        }

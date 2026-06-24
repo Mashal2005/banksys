@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2 - OSI Model Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 15px;
+        }
+        .question-card {
+            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .options li {
+            margin-bottom: 10px;
+        }
+        .options label {
+            display: block;
+            padding: 10px 15px;
+            background: #fff;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .options label:hover {
+            background: #edf2f7;
+        }
+        .options input {
+            margin-right: 10px;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+            position: sticky;
+            bottom: 20px;
+        }
+        button {
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(50,50,93,0.11);
+            font-weight: bold;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #2b6cb0;
+        }
+        #reset-btn {
+            background-color: #e53e3e;
+        }
+        #reset-btn:hover {
+            background-color: #c53030;
+        }
+        .score-banner {
+            display: none;
+            background: #ebf8ff;
+            border: 2px solid #bee3f8;
+            color: #2b6cb0;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .correct {
+            border-color: #38a169 !important;
+            background-color: #f0fff4 !important;
+            color: #22543d;
+        }
+        .incorrect {
+            border-color: #e53e3e !important;
+            background-color: #fff5f5 !important;
+            color: #742a2a;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback.correct-text { color: #38a169; display: block; }
+        .feedback.incorrect-text { color: #e53e3e; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Chapter 2: OSI Model Interactive Quiz</h1>
+    
+    <div id="score-banner" class="score-banner"></div>
+
+    <form id="quiz-form">
+        <div class="question-card" id="q1-card">
+            <div class="question-text">Question 1: Which of the following reside at the physical layer of the OSI model? (Select 2 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q1" value="A"> A. IP address</label></li>
+                <li><label><input type="checkbox" name="q1" value="B"> B. Switch</label></li>
+                <li><label><input type="checkbox" name="q1" value="C"> C. Bit</label></li>
+                <li><label><input type="checkbox" name="q1" value="D"> D. Router</label></li>
+                <li><label><input type="checkbox" name="q1" value="E"> E. Network cabling</label></li>
+                <li><label><input type="checkbox" name="q1" value="F"> F. Frame</label></li>
+            </ul>
+            <div class="feedback" id="q1-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q2-card">
+            <div class="question-text">Question 2: The application layer of the OSI model is also known as:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q2" value="A"> A. Layer 1</label></li>
+                <li><label><input type="radio" name="q2" value="B"> B. Layer 3</label></li>
+                <li><label><input type="radio" name="q2" value="C"> C. Layer 6</label></li>
+                <li><label><input type="radio" name="q2" value="D"> D. Layer 7</label></li>
+            </ul>
+            <div class="feedback" id="q2-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q3-card">
+            <div class="question-text">Question 3: What are the characteristic components of the OSI data link layer? (Select 3 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q3" value="A"> A. MAC address</label></li>
+                <li><label><input type="checkbox" name="q3" value="B"> B. Packet</label></li>
+                <li><label><input type="checkbox" name="q3" value="C"> C. Switch</label></li>
+                <li><label><input type="checkbox" name="q3" value="D"> D. Network cabling</label></li>
+                <li><label><input type="checkbox" name="q3" value="E"> E. Router</label></li>
+                <li><label><input type="checkbox" name="q3" value="F"> F. Frame</label></li>
+            </ul>
+            <div class="feedback" id="q3-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q4-card">
+            <div class="question-text">Question 4: Layer 5 of the OSI model is also referred to as:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q4" value="A"> A. Session layer</label></li>
+                <li><label><input type="radio" name="q4" value="B"> B. Application layer</label></li>
+                <li><label><input type="radio" name="q4" value="C"> C. Transport layer</label></li>
+                <li><label><input type="radio" name="q4" value="D"> D. Presentation layer</label></li>
+            </ul>
+            <div class="feedback" id="q4-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q5-card">
+            <div class="question-text">Question 5: Which of the answers listed below refer to the components that can be found at the OSI network layer? (Select 3 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q5" value="A"> A. Router</label></li>
+                <li><label><input type="checkbox" name="q5" value="B"> B. Network cabling</label></li>
+                <li><label><input type="checkbox" name="q5" value="C"> C. IP address</label></li>
+                <li><label><input type="checkbox" name="q5" value="D"> D. TCP/UDP protocols</label></li>
+                <li><label><input type="checkbox" name="q5" value="E"> E. Switch</label></li>
+                <li><label><input type="checkbox" name="q5" value="F"> F. Packet</label></li>
+            </ul>
+            <div class="feedback" id="q5-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q6-card">
+            <div class="question-text">Question 6: The term "Presentation layer" refers to:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q6" value="A"> A. Layer 7 of the OSI model</label></li>
+                <li><label><input type="radio" name="q6" value="B"> B. Layer 5 of the OSI model</label></li>
+                <li><label><input type="radio" name="q6" value="C"> C. Layer 6 of the OSI model</label></li>
+                <li><label><input type="radio" name="q6" value="D"> D. Layer 4 of the OSI model</label></li>
+            </ul>
+            <div class="feedback" id="q6-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q7-card">
+            <div class="question-text">Question 7: Layer 2 of the OSI model is known as:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q7" value="A"> A. Transport layer</label></li>
+                <li><label><input type="radio" name="q7" value="B"> B. Network layer</label></li>
+                <li><label><input type="radio" name="q7" value="C"> C. Data link layer</label></li>
+                <li><label><input type="radio" name="q7" value="D"> D. Physical layer</label></li>
+            </ul>
+            <div class="feedback" id="q7-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q8-card">
+            <div class="question-text">Question 8: Which of the following terms refers to the OSI network layer?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q8" value="A"> A. Layer 2</label></li>
+                <li><label><input type="radio" name="q8" value="B"> B. Layer 5</label></li>
+                <li><label><input type="radio" name="q8" value="C"> C. Layer 3</label></li>
+                <li><label><input type="radio" name="q8" value="D"> D. Layer 4</label></li>
+            </ul>
+            <div class="feedback" id="q8-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q9-card">
+            <div class="question-text">Question 9: Which of the protocols listed below reside at the OSI transport layer? (Select 2 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q9" value="A"> A. UDP</label></li>
+                <li><label><input type="checkbox" name="q9" value="B"> B. SSL/TLS</label></li>
+                <li><label><input type="checkbox" name="q9" value="C"> C. ICMP</label></li>
+                <li><label><input type="checkbox" name="q9" value="D"> D. TCP</label></li>
+                <li><label><input type="checkbox" name="q9" value="E"> E. ATM</label></li>
+            </ul>
+            <div class="feedback" id="q9-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q10-card">
+            <div class="question-text">Question 10: Which OSI layer assumes the responsibility for managing network connections between applications?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q10" value="A"> A. Network layer</label></li>
+                <li><label><input type="radio" name="q10" value="B"> B. Data link layer</label></li>
+                <li><label><input type="radio" name="q10" value="C"> C. Application layer</label></li>
+                <li><label><input type="radio" name="q10" value="D"> D. Session layer</label></li>
+            </ul>
+            <div class="feedback" id="q10-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q11-card">
+            <div class="question-text">Question 11: Physical layer of the OSI model is also known as:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q11" value="A"> A. Layer 2</label></li>
+                <li><label><input type="radio" name="q11" value="B"> B. Layer 7</label></li>
+                <li><label><input type="radio" name="q11" value="C"> C. Layer 1</label></li>
+                <li><label><input type="radio" name="q11" value="D"> D. Layer 4</label></li>
+            </ul>
+            <div class="feedback" id="q11-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q12-card">
+            <div class="question-text">Question 12: Layer 4 of the OSI model is also referred to as:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q12" value="A"> A. Network layer</label></li>
+                <li><label><input type="radio" name="q12" value="B"> B. Data link layer</label></li>
+                <li><label><input type="radio" name="q12" value="C"> C. Session Layer</label></li>
+                <li><label><input type="radio" name="q12" value="D"> D. Transport layer</label></li>
+            </ul>
+            <div class="feedback" id="q12-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q13-card">
+            <div class="question-text">Question 13: Which of the following protocols reside at the application layer of the OSI model? (Select 3 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q13" value="A"> A. ATM</label></li>
+                <li><label><input type="checkbox" name="q13" value="B"> B. HTTP</label></li>
+                <li><label><input type="checkbox" name="q13" value="C"> C. FTP</label></li>
+                <li><label><input type="checkbox" name="q13" value="D"> D. IP</label></li>
+                <li><label><input type="checkbox" name="q13" value="E"> E. SMTP</label></li>
+                <li><label><input type="checkbox" name="q13" value="F"> F. TCP/UDP</label></li>
+            </ul>
+            <div class="feedback" id="q13-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q14-card">
+            <div class="question-text">Question 14: In telecommunications, Protocol Data Unit (PDU) is a term used for describing a specific unit of data passed across a network.</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q14" value="A"> A. True</label></li>
+                <li><label><input type="radio" name="q14" value="B"> B. False</label></li>
+            </ul>
+            <div class="feedback" id="q14-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q15-card">
+            <div class="question-text">Question 15: Which of the statements listed below is not true?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q15" value="A"> A. OSI physical layer PDU is the bit</label></li>
+                <li><label><input type="radio" name="q15" value="B"> B. OSI data link layer PDU is the frame</label></li>
+                <li><label><input type="radio" name="q15" value="C"> C. OSI network layer PDU is the packet</label></li>
+                <li><label><input type="radio" name="q15" value="D"> D. OSI transport layer PDU is the segment</label></li>
+                <li><label><input type="radio" name="q15" value="E"> E. PDUs between OSI session and application layers are referred to simply as the data</label></li>
+                <li><label><input type="radio" name="q15" value="F"> F. All of the above statements are true</label></li>
+            </ul>
+            <div class="feedback" id="q15-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q16-card">
+            <div class="question-text">Question 16: Character encoding, data compression and encryption/decryption take place at the:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q16" value="A"> A. Application layer of the OSI model</label></li>
+                <li><label><input type="radio" name="q16" value="B"> B. Presentation layer of the OSI model</label></li>
+                <li><label><input type="radio" name="q16" value="C"> C. Session layer of the OSI model</label></li>
+                <li><label><input type="radio" name="q16" value="D"> D. Transport layer of the OSI model</label></li>
+            </ul>
+            <div class="feedback" id="q16-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q17-card">
+            <div class="question-text">Question 17: A dedicated communication channel used exclusively between two connected hosts is a characteristic feature of packet-switching networks.</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q17" value="A"> A. True.</label></li>
+                <li><label><input type="radio" name="q17" value="B"> B. False.</label></li>
+            </ul>
+            <div class="feedback" id="q17-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q18-card">
+            <div class="question-text">Question 18: Circuit-switching networks move data divided into small blocks over a shared connection.</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q18" value="A"> A. True.</label></li>
+                <li><label><input type="radio" name="q18" value="B"> B. False.</label></li>
+            </ul>
+            <div class="feedback" id="q18-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q19-card">
+            <div class="question-text">Question 19: The Open Systems Interconnection (OSI) model consists of:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q19" value="A"> A. 7 Layers.</label></li>
+                <li><label><input type="radio" name="q19" value="B"> B. 3 Layers.</label></li>
+                <li><label><input type="radio" name="q19" value="C"> C. 9 Layers.</label></li>
+                <li><label><input type="radio" name="q19" value="D"> D. 5 Layers.</label></li>
+            </ul>
+            <div class="feedback" id="q19-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q20-card">
+            <div class="question-text">Question 20: In the OSI model, physical addressing takes place at the:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q20" value="A"> A. Data link layer</label></li>
+                <li><label><input type="radio" name="q20" value="B"> B. Layer 4</label></li>
+                <li><label><input type="radio" name="q20" value="C"> C. Physical layer</label></li>
+                <li><label><input type="radio" name="q20" value="D"> D. Session layer</label></li>
+            </ul>
+            <div class="feedback" id="q20-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q21-card">
+            <div class="question-text">Question 21: What is the name of a data unit used at the OSI physical layer?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q21" value="A"> A. Frame</label></li>
+                <li><label><input type="radio" name="q21" value="B"> B. Segment</label></li>
+                <li><label><input type="radio" name="q21" value="C"> C. Bit</label></li>
+                <li><label><input type="radio" name="q21" value="D"> D. Packet</label></li>
+            </ul>
+            <div class="feedback" id="q21-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q22-card">
+            <div class="question-text">Question 22: In the OSI model, Media Access Control (MAC) and Logical Link Control (LLC) sublayers are the components of:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q22" value="A"> A. Session layer</label></li>
+                <li><label><input type="radio" name="q22" value="B"> B. Data link layer</label></li>
+                <li><label><input type="radio" name="q22" value="C"> C. Transport layer</label></li>
+                <li><label><input type="radio" name="q22" value="D"> D. Network layer</label></li>
+            </ul>
+            <div class="feedback" id="q22-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q23-card">
+            <div class="question-text">Question 23: User Datagram Protocol (UDP) resides at: (Select 2 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q23" value="A"> A. Transport layer</label></li>
+                <li><label><input type="checkbox" name="q23" value="B"> B. Layer 3</label></li>
+                <li><label><input type="checkbox" name="q23" value="C"> C. Layer 4</label></li>
+                <li><label><input type="checkbox" name="q23" value="D"> D. Network layer</label></li>
+                <li><label><input type="checkbox" name="q23" value="E"> E. Layer 6</label></li>
+                <li><label><input type="checkbox" name="q23" value="F"> F. Data link layer</label></li>
+            </ul>
+            <div class="feedback" id="q23-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q24-card">
+            <div class="question-text">Question 24: Which OSI layer is responsible for breaking up data into segments?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q24" value="A"> A. Network layer</label></li>
+                <li><label><input type="radio" name="q24" value="B"> B. Transport layer</label></li>
+                <li><label><input type="radio" name="q24" value="C"> C. Presentation layer</label></li>
+                <li><label><input type="radio" name="q24" value="D"> D. Data link layer</label></li>
+            </ul>
+            <div class="feedback" id="q24-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q25-card">
+            <div class="question-text">Question 25: Transport layer resides between which two other layers of the OSI model?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q25" value="A"> A. Network and Session</label></li>
+                <li><label><input type="radio" name="q25" value="B"> B. Presentation and Application</label></li>
+                <li><label><input type="radio" name="q25" value="C"> C. Physical and Network</label></li>
+                <li><label><input type="radio" name="q25" value="D"> D. Physical and Data link</label></li>
+            </ul>
+            <div class="feedback" id="q25-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q26-card">
+            <div class="question-text">Question 26: Routers operate at: (Select 2 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q26" value="A"> A. Physical layer of the OSI model</label></li>
+                <li><label><input type="checkbox" name="q26" value="B"> B. Application layer of the OSI model</label></li>
+                <li><label><input type="checkbox" name="q26" value="C"> C. Layer 3 of the OSI model</label></li>
+                <li><label><input type="checkbox" name="q26" value="D"> D. Network layer of the OSI model</label></li>
+                <li><label><input type="checkbox" name="q26" value="E"> E. Layer 5 of the OSI model</label></li>
+            </ul>
+            <div class="feedback" id="q26-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q27-card">
+            <div class="question-text">Question 27: At which of the OSI layers IP addressing takes place?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q27" value="A"> A. Layer 3</label></li>
+                <li><label><input type="radio" name="q27" value="B"> B. Layer 1</label></li>
+                <li><label><input type="radio" name="q27" value="C"> C. Layer 4</label></li>
+                <li><label><input type="radio" name="q27" value="D"> D. Layer 6</label></li>
+            </ul>
+            <div class="feedback" id="q27-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q28-card">
+            <div class="question-text">Question 28: Which of the following devices resides at the data link layer of the OSI model?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q28" value="A"> A. Router</label></li>
+                <li><label><input type="radio" name="q28" value="B"> B. Passive hub</label></li>
+                <li><label><input type="radio" name="q28" value="C"> C. Ethernet switch</label></li>
+                <li><label><input type="radio" name="q28" value="D"> D. Repeater</label></li>
+            </ul>
+            <div class="feedback" id="q28-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q29-card">
+            <div class="question-text">Question 29: In the OSI model, Transmission Control Protocol (TCP) resides at: (Select 2 answers)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q29" value="A"> A. Transport layer</label></li>
+                <li><label><input type="checkbox" name="q29" value="B"> B. Layer 3</label></li>
+                <li><label><input type="checkbox" name="q29" value="C"> C. Application layer</label></li>
+                <li><label><input type="checkbox" name="q29" value="D"> D. Layer 4</label></li>
+                <li><label><input type="checkbox" name="q29" value="E"> E. Network layer</label></li>
+                <li><label><input type="checkbox" name="q29" value="F"> F. Layer 7</label></li>
+            </ul>
+            <div class="feedback" id="q29-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q30-card">
+            <div class="question-text">Question 30: Which of following protocols reside(s) at the OSI network layer? (Select all that apply)</div>
+            <ul class="options">
+                <li><label><input type="checkbox" name="q30" value="A"> A. IPv4</label></li>
+                <li><label><input type="checkbox" name="q30" value="B"> B. UDP</label></li>
+                <li><label><input type="checkbox" name="q30" value="C"> C. IPsec</label></li>
+                <li><label><input type="checkbox" name="q30" value="D"> D. TCP</label></li>
+                <li><label><input type="checkbox" name="q30" value="E"> E. IPv6</label></li>
+                <li><label><input type="checkbox" name="q30" value="F"> F. ICMP</label></li>
+            </ul>
+            <div class="feedback" id="q30-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q31-card">
+            <div class="question-text">Question 31: Which of the protocols listed below resides at the session layer of the OSI model?</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q31" value="A"> A. HTTP</label></li>
+                <li><label><input type="radio" name="q31" value="B"> B. UDP</label></li>
+                <li><label><input type="radio" name="q31" value="C"> C. IP</label></li>
+                <li><label><input type="radio" name="q31" value="D"> D. SMTP</label></li>
+                <li><label><input type="radio" name="q31" value="E"> E. PPTP</label></li>
+            </ul>
+            <div class="feedback" id="q31-feedback"></div>
+        </div>
+
+        <div class="question-card" id="q32-card">
+            <div class="question-text">Question 32: Internet Protocol Security (IPsec) resides at:</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q32" value="A"> A. Network layer of the OSI model</label></li>
+                <li><label><input type="radio" name="q32" value="B"> B. Transport layer of the OSI model</label></li>
+                <li><label><input type="radio" name="q32" value="C"> C. Session layer of the OSI model</label></li>
+                <li><label><input type="radio" name="q32" value="D"> D. Presentation layer of the OSI model</label></li>
+            </ul>
+            <div class="feedback" id="q32-feedback"></div>
+        </div>
+
+        <div class="actions">
+            <button type="button" onclick="gradeQuiz()">Submit Answers</button>
+            <button type="button" id="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const answerKey = {
+        q1: { type: 'checkbox', answers: ['C', 'E'] },
+        q2: { type: 'radio', answer: 'D' },
+        q3: { type: 'checkbox', answers: ['A', 'C', 'F'] },
+        q4: { type: 'radio', answer: 'A' },
+        q5: { type: 'checkbox', answers: ['A', 'C', 'F'] },
+        q6: { type: 'radio', answer: 'C' },
+        q7: { type: 'radio', answer: 'C' },
+        q8: { type: 'radio', answer: 'C' },
+        q9: { type: 'checkbox', answers: ['A', 'D'] },
+        q10: { type: 'radio', answer: 'D' },
+        q11: { type: 'radio', answer: 'C' },
+        q12: { type: 'radio', answer: 'D' },
+        q13: { type: 'checkbox', answers: ['B', 'C', 'E'] },
+        q14: { type: 'radio', answer: 'A' },
+        q15: { type: 'radio', answer: 'F' },
+        q16: { type: 'radio', answer: 'B' },
+        q17: { type: 'radio', answer: 'B' },
+        q18: { type: 'radio', answer: 'B' },
+        q19: { type: 'radio', answer: 'A' },
+        q20: { type: 'radio', answer: 'A' },
+        q21: { type: 'radio', answer: 'C' },
+        q22: { type: 'radio', answer: 'B' },
+        q23: { type: 'checkbox', answers: ['A', 'C'] },
+        q24: { type: 'radio', answer: 'B' },
+        q25: { type: 'radio', answer: 'A' },
+        q26: { type: 'checkbox', answers: ['C', 'D'] },
+        q27: { type: 'radio', answer: 'A' },
+        q28: { type: 'radio', answer: 'C' },
+        q29: { type: 'checkbox', answers: ['A', 'D'] },
+        q30: { type: 'checkbox', answers: ['A', 'C', 'E', 'F'] },
+        q31: { type: 'radio', answer: 'E' },
+        q32: { type: 'radio', answer: 'A' }
+    };
+
+    function gradeQuiz() {
+        let score = 0;
+        const totalQuestions = Object.keys(answerKey).length;
+
+        for (let q in answerKey) {
+            const card = document.getElementById(`${q}-card`);
+            const feedback = document.getElementById(`${q}-feedback`);
+            let isCorrect = false;
+
+            if (answerKey[q].type === 'radio') {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answerKey[q].answer) {
+                    isCorrect = true;
+                }
+                feedback.innerHTML = `Correct answer: ${answerKey[q].answer}`;
+            } else if (answerKey[q].type === 'checkbox') {
+                const checkedElements = document.querySelectorAll(`input[name="${q}"]:checked`);
+                const selectedValues = Array.from(checkedElements).map(el => el.value);
+                const correctAnswers = answerKey[q].answers;
+                
+                isCorrect = selectedValues.length === correctAnswers.length && 
+                            selectedValues.every(val => correctAnswers.includes(val));
+                
+                feedback.innerHTML = `Correct answers: ${correctAnswers.join(', ')}`;
+            }
+
+            if (isCorrect) {
+                score++;
+                card.className = "question-card correct";
+                feedback.className = "feedback correct-text";
+            } else {
+                card.className = "question-card incorrect";
+                feedback.className = "feedback incorrect-text";
+            }
+        }
+
+        const scoreBanner = document.getElementById('score-banner');
+        scoreBanner.innerHTML = `Your Score: ${score} / ${totalQuestions} (${Math.round((score/totalQuestions)*100)}%)`;
+        scoreBanner.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        document.getElementById('quiz-form').reset();
+        const cards = document.querySelectorAll('.question-card');
+        cards.forEach(card => card.className = 'question-card');
+        const feedbacks = document.querySelectorAll('.feedback');
+        feedbacks.forEach(fb => fb.style.display = 'none');
+        document.getElementById('score-banner').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

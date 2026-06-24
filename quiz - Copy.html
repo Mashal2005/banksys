@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networks (Com320) - Chapter 3 Interactive Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 20px;
+            margin-top: 0;
+        }
+        .question-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background-color: #fafbfc;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .option-item {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+        .option-item:hover {
+            background-color: #f1f5f9;
+        }
+        .option-item input {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+        button.submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 20px;
+        }
+        button.submit-btn:hover {
+            background-color: #2b6cb0;
+        }
+        #results-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .success {
+            background-color: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        /* Result States */
+        .correct-answer {
+            background-color: #c6f6d5 !important;
+            border-color: #38a169 !important;
+            color: #22543d;
+        }
+        .wrong-answer {
+            background-color: #fed7d7 !important;
+            border-color: #e53e3e !important;
+            color: #742a2a;
+        }
+        .badge {
+            font-size: 0.85em;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: auto;
+            font-weight: bold;
+        }
+        .badge-correct { background-color: #38a169; color: white; }
+        .badge-wrong { background-color: #e53e3e; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Networks (Com320) - Chapter 3 Practice Quiz</h1>
+    <form id="quiz-form">
+
+        <div class="question-card" data-qnum="1">
+            <div class="question-text">Question #1: TCP port 1720 is used by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q1" value="A"> A. H.323</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="B"> B. SMB</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="C"> C. LDAPS</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="D"> D. SNMP</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="2">
+            <div class="question-text">Question #2: A network administrator wants to secure the existing access to a directory service with SSL/TLS encryption. Which of the following TCP ports needs to be opened to implement this change?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q2" value="A"> A. 636</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="B"> B. 389</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="C"> C. 443</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="D"> D. 1720</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="3">
+            <div class="question-text">Question #3: TCP port 389 is the default network port for:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q3" value="A"> A. RDP</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="B"> B. LDAP</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="C"> C. SMB</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="D"> D. LDAPS</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="4">
+            <div class="question-text">Question #4: Which of the TCP port numbers listed below is assigned to the Internet Message Access Protocol (IMAP)?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q4" value="A"> A. 143</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="B"> B. 389</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="C"> C. 443</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="D"> D. 636</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="5">
+            <div class="question-text">Question #5: Post Office Protocol v3 (POP3) uses:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q5" value="A"> A. TCP port 110</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="B"> B. UDP port 123</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="C"> C. TCP port 143</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="D"> D. UDP port 161</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="6">
+            <div class="question-text">Question #6: Which of the following protocols runs on TCP port 445?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q6" value="A"> A. HTTPS</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="B"> B. SMB/CIFS</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="C"> C. IMAP</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="D"> D. H.323</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="7">
+            <div class="question-text">Question #7: Which of the ports listed below are assigned to the Session Initiation Protocol (SIP)? (Select 2 answers)</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="checkbox" name="q7" value="A"> A. UDP port 67</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q7" value="B"> B. TCP port 5060</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q7" value="C"> C. TCP port 389</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q7" value="D"> D. UDP port 68</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q7" value="E"> E. TCP port 5061</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q7" value="F"> F. TCP port 3389</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="8">
+            <div class="question-text">Question #8: Network Time Protocol (NTP) runs on UDP port:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q8" value="A"> A. 123</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="B"> B. 110</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="C"> C. 161</label></li>
+                <li class="option-item"><label><input type="radio" name="q8" value="D"> D. 137</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="9">
+            <div class="question-text">Question #9: A network technician uses Remote Desktop Protocol (RDP) client on their Windows OS to remotely troubleshoot a problem on another Windows machine. Which of the following ports needs to be opened for the built-in Windows RDP server to allow this type of network connection?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q9" value="A"> A. TCP port 1720</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="B"> B. TCP port 636</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="C"> C. TCP port 3389</label></li>
+                <li class="option-item"><label><input type="radio" name="q9" value="D"> D. TCP port 445</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="10">
+            <div class="question-text">Question #10: SNMP runs on UDP port:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q10" value="A"> A. 123</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="B"> B. 137</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="C"> C. 143</label></li>
+                <li class="option-item"><label><input type="radio" name="q10" value="D"> D. 161</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="11">
+            <div class="question-text">Question #11: Which of the following ports is used by HTTPS?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q11" value="A"> A. TCP port 80</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="B"> B. TCP port 443</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="C"> C. UDP port 53</label></li>
+                <li class="option-item"><label><input type="radio" name="q11" value="D"> D. UDP port 161</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="12">
+            <div class="question-text">Question #12: TCP port 80 is assigned to:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q12" value="A"> A. Hypertext Transfer Protocol (HTTP)</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="B"> B. Hypertext Transfer Protocol over TLS/SSL (HTTPS)</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="C"> C. Internet Message Access Protocol (IMAP)</label></li>
+                <li class="option-item"><label><input type="radio" name="q12" value="D"> D. Lightweight Directory Access Protocol (LDAP)</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="13">
+            <div class="question-text">Question #13: Dynamic Host Configuration Protocol (DHCP) runs on: (Select 2 answers)</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="checkbox" name="q13" value="A"> A. UDP port 53</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q13" value="B"> B. UDP port 67</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q13" value="C"> C. UDP port 68</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q13" value="D"> D. UDP port 69</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q13" value="E"> E. UDP port 161</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="14">
+            <div class="question-text">Question #14: Which of the TCP ports listed below is used by Telnet?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q14" value="A"> A. 20</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="B"> B. 21</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="C"> C. 22</label></li>
+                <li class="option-item"><label><input type="radio" name="q14" value="D"> D. 23</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="15">
+            <div class="question-text">Question #15: UDP port 69 is assigned to:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q15" value="A"> A. TFTP</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="B"> B. SNMP</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="C"> C. DHCP</label></li>
+                <li class="option-item"><label><input type="radio" name="q15" value="D"> D. LDAP</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="16">
+            <div class="question-text">Question #16: Which port enables the FTP's Data Connection for sending file data?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q16" value="A"> A. UDP port 20</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="B"> B. TCP port 20</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="C"> C. UDP port 21</label></li>
+                <li class="option-item"><label><input type="radio" name="q16" value="D"> D. TCP port 21</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="17">
+            <div class="question-text">Question #17: The File Transfer Protocol (FTP) Control Connection for administering a session is established through:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q17" value="A"> A. UDP port 20</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="B"> B. TCP port 20</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="C"> C. UDP port 21</label></li>
+                <li class="option-item"><label><input type="radio" name="q17" value="D"> D. TCP port 21</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="18">
+            <div class="question-text">Question #18: Unblocking TCP port 22 enables what type of traffic? (Select 2 answers)</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="checkbox" name="q18" value="A"> A. FTPS</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q18" value="B"> B. SSH</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q18" value="C"> C. SFTP</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q18" value="D"> D. FTP</label></li>
+                <li class="option-item"><label><input type="checkbox" name="q18" value="E"> E. HTTP</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="19">
+            <div class="question-text">Question #19: Secure File Transfer Protocol (SFTP) is an extension to the Secure Shell protocol (SSH) and runs by default on TCP port 22.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q19" value="A"> A. True</label></li>
+                <li class="option-item"><label><input type="radio" name="q19" value="B"> B. False</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="20">
+            <div class="question-text">Question #20: TCP port 25 is used by:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q20" value="A"> A. SNMP</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="B"> B. Telnet</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="C"> C. FTP</label></li>
+                <li class="option-item"><label><input type="radio" name="q20" value="D"> D. SMTP</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="21">
+            <div class="question-text">Question #21: Which of the following UDP ports is assigned to the Domain Name System (DNS)?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q21" value="A"> A. 53</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="B"> B. 67</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="C"> C. 110</label></li>
+                <li class="option-item"><label><input type="radio" name="q21" value="D"> D. 389</label></li>
+            </ul>
+        </div>
+
+        <div class="question-card" data-qnum="22">
+            <div class="question-text">Question #22: Secure Shell (SSH) protocol runs on:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q22" value="A"> A. TCP port 21</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="B"> B. UDP port 22</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="C"> C. TCP port 20</label></li>
+                <li class="option-item"><label><input type="radio" name="q22" value="D"> D. TCP port 22</label></li>
+            </ul>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkAnswers()">Submit Answers</button>
+    </form>
+
+    <div id="results-box"></div>
+</div>
+
+<script>
+    // Answer Key definitions
+    const answers = {
+        q1: ['A'], // H.323
+        q2: ['A'], // 636
+        q3: ['B'], // LDAP
+        q4: ['A'], // 143
+        q5: ['A'], // TCP port 110
+        q6: ['B'], // SMB/CIFS
+        q7: ['B', 'E'], // TCP 5060, TCP 5061
+        q8: ['A'], // 123
+        q9: ['C'], // TCP 3389
+        q10: ['D'], // 161
+        q11: ['B'], // TCP 443
+        q12: ['A'], // HTTP
+        q13: ['B', 'C'], // UDP 67, UDP 68
+        q14: ['D'], // 23
+        q15: ['A'], // TFTP
+        q16: ['B'], // TCP port 20
+        q17: ['D'], // TCP port 21
+        q18: ['B', 'C'], // SSH, SFTP
+        q19: ['A'], // True
+        q20: ['D'], // SMTP
+        q21: ['A'], // 53
+        q22: ['D']  // TCP port 22
+    };
+
+    function checkAnswers() {
+        let score = 0;
+        const totalQuestions = Object.keys(answers).length;
+
+        // Clear previous formatting styles and badges
+        document.querySelectorAll('.option-item').forEach(el => {
+            el.classList.remove('correct-answer', 'wrong-answer');
+        });
+        document.querySelectorAll('.badge').forEach(el => el.remove());
+
+        // Process every question key
+        for (let key in answers) {
+            const correctVals = answers[key];
+            const inputs = document.getElementsByName(key);
+            const questionCard = inputs[0].closest('.question-card');
+            
+            let selectedVals = [];
+            inputs.forEach(input => {
+                if (input.checked) {
+                    selectedVals.push(input.value);
+                }
+            });
+
+            // Sorting arrays to perform structural arrays check matching
+            selectedVals.sort();
+            correctVals.sort();
+
+            const isCorrect = JSON.stringify(selectedVals) === JSON.stringify(correctVals);
+
+            if (isCorrect) {
+                score++;
+                // Visual Indicator for full Question Card Correctness status
+                const b = document.createElement('span');
+                b.className = 'badge badge-correct';
+                b.innerText = 'Correct';
+                questionCard.querySelector('.question-text').appendChild(b);
+            } else {
+                const b = document.createElement('span');
+                b.className = 'badge badge-wrong';
+                b.innerText = 'Incorrect';
+                questionCard.querySelector('.question-text').appendChild(b);
+            }
+
+            // Stylize the choice configurations individually based on raw metrics
+            inputs.forEach(input => {
+                const parentLi = input.closest('.option-item');
+                if (correctVals.includes(input.value)) {
+                    // Always show accurate solution profiles
+                    parentLi.classList.add('correct-answer');
+                } else if (input.checked && !correctVals.includes(input.value)) {
+                    // Highlight selected values that fail accuracy thresholds
+                    parentLi.classList.add('wrong-answer');
+                }
+            });
+        }
+
+        // Output overall configuration results back to view dashboard 
+        const resultsBox = document.getElementById('results-box');
+        resultsBox.style.display = 'block';
+        resultsBox.className = 'success';
+        resultsBox.innerHTML = `You scored ${score} out of ${totalQuestions} (${Math.round((score/totalQuestions)*100)}%)`;
+        
+        // Scroll smoothly back to total summary views
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
